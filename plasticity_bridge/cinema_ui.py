@@ -710,6 +710,7 @@ def _build_card(context, region):
     add_w("topbar", 2.5, gap=10.0, x_pos=outer_l, w_val=outer_w)
 
     # Header
+    from . import updater
     connected = bool(plasticity_client.connected)
     subscribed = bool(plasticity_client.subscribed)
     busy = bool(getattr(wm, "plasticity_busy", False))
@@ -718,17 +719,20 @@ def _build_card(context, region):
         (plasticity_client.filename if (connected and plasticity_client.filename) else
          (plasticity_client.server if connected else "Ready to connect"))
     )
+    has_upd = updater.has_update()
     add_w(
         "header",
         34.0,
         gap=10.0,
         x_pos=outer_l,
         w_val=outer_w,
-        version=f"v{get_version_string()}",
+        version=f"{updater.latest_tag()} !" if has_upd else f"v{get_version_string()}",
+        has_update=has_upd,
         connected=connected,
         live=subscribed,
         busy=busy,
         subtitle=subtitle,
+        act=("op", "plasticity.open_release_page") if has_upd else None,
     )
 
     # --- 1. CONNECTION & SYNC PANEL ---
@@ -946,8 +950,12 @@ def _draw_card_impl():
                 ver = it["version"]
                 vw = _text_width(ver, 10.0, scale) + 12.0
                 vx = rx + rw - vw
-                _draw_fill(vx * scale, (ry + 16.0) * scale, vw * scale, 16.0 * scale, 5.0 * scale, CYAN_PICK_BOT)
-                _draw_text(ver, 0, (ry + 20.0) * scale, 10.0, CYAN, scale, mid=(vx + vw * 0.5) * scale)
+                if it.get("has_update"):
+                    _draw_fill(vx * scale, (ry + 16.0) * scale, vw * scale, 16.0 * scale, 5.0 * scale, AMBER_TOP if hov else AMBER)
+                    _draw_text(ver, 0, (ry + 20.0) * scale, 10.0, TEXT_ON_ACCENT, scale, mid=(vx + vw * 0.5) * scale, bold=True)
+                else:
+                    _draw_fill(vx * scale, (ry + 16.0) * scale, vw * scale, 16.0 * scale, 5.0 * scale, CYAN_PICK_BOT)
+                    _draw_text(ver, 0, (ry + 20.0) * scale, 10.0, CYAN, scale, mid=(vx + vw * 0.5) * scale)
 
             elif kind == "panel":
                 _draw_fill((rx - 1.0) * scale, (ry - 1.0) * scale, (rw + 2.0) * scale, (rh + 2.0) * scale,

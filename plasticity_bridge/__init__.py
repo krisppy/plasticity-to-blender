@@ -2,7 +2,7 @@ bl_info = {
     "name": "Plasticity Bridge",
     "description": "Live WebSocket bridge between Plasticity CAD and Blender",
     "author": "Nick Kallen, User129863, Plasticity Bridge Contributors",
-    "version": (2, 4, 2),
+    "version": (2, 5, 0),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Plasticity",
     "category": "Object",
@@ -28,10 +28,11 @@ handler_inst.client = plasticity_client
 if _reloading:
     importlib.reload(preferences)
     importlib.reload(operators)
+    importlib.reload(updater)
     importlib.reload(cinema_ui)
     importlib.reload(ui)
 else:
-    from . import cinema_ui, operators, preferences, ui
+    from . import cinema_ui, operators, preferences, ui, updater
 
 
 def select_similar(self, context):
@@ -103,6 +104,12 @@ def register():
         name="Plasticity busy", default=False, options={'HIDDEN'})
 
     cinema_ui.register()
+
+    def _auto_upd_enabled():
+        addon = bpy.context.preferences.addons.get(__package__)
+        return bool(addon and getattr(addon.preferences, "auto_check_updates", True))
+
+    updater.schedule_startup_check(_auto_upd_enabled)
     print("Plasticity client registered")
 
 
