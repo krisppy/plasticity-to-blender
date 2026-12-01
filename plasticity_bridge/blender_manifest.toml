@@ -1,0 +1,22 @@
+schema_version = "1.0.0"
+
+id = "plasticity_bridge"
+version = "2.4.0"
+name = "Plasticity Bridge"
+tagline = "Live WebSocket bridge between Plasticity CAD and Blender with Quad refaceting"
+maintainer = "Plasticity Bridge Contributors"
+type = "add-on"
+
+website = "https://github.com/krisppy/plasticity-to-blender"
+
+tags = ["Object", "Import-Export", "Mesh"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:MIT",
+]
+
+permissions = [
+  "network",
+]
