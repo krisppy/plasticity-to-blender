@@ -31,9 +31,9 @@ An unofficial, community-maintained fork of the MIT-licensed `plasticity-blender
 - **Zero External `pip` Dependencies:** Bundles `websockets` directly inside `plasticity_bridge/libs/`.
 
 ## Installation
-1. Download `plasticity-blender-addon-v2.5.0.zip` from [Releases](https://github.com/krisppy/plasticity-to-blender/releases).
+1. Download `plasticity-blender-addon-v2.5.1.zip` from [Releases](https://github.com/krisppy/plasticity-to-blender/releases).
 2. If you have the legacy `v2.2.1` Plasticity add-on installed, disable/uninstall it first to avoid conflicts.
-3. In **Blender**, go to **Edit → Preferences → Add-ons** → **Install from Disk...** and select `plasticity-blender-addon-v2.5.0.zip`.
+3. In **Blender**, go to **Edit → Preferences → Add-ons** → **Install from Disk...** and select `plasticity-blender-addon-v2.5.1.zip`.
 4. Enable **Object: Plasticity Bridge**.
 
 > [!IMPORTANT]

@@ -190,6 +190,8 @@ class SceneHandler:
                     if obj:
                         self.__update_object_and_mesh(
                             obj, object_type, version, name, verts, faces, normals, groups, face_ids)
+                        obj.scale = (prop_plasticity_unit_scale,
+                                     prop_plasticity_unit_scale, prop_plasticity_unit_scale)
                         for parent in obj.users_collection:
                             parent.objects.unlink(obj)
 
