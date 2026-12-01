@@ -2,7 +2,7 @@ bl_info = {
     "name": "Plasticity Bridge",
     "description": "Live WebSocket bridge between Plasticity CAD and Blender",
     "author": "Nick Kallen, User129863, Plasticity Bridge Contributors",
-    "version": (2, 4, 1),
+    "version": (2, 4, 2),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Plasticity",
     "category": "Object",
@@ -11,16 +11,27 @@ bl_info = {
 def get_version_string():
     return ".".join(str(v) for v in bl_info["version"])
 
+import importlib
 import bpy
 
-from .client import PlasticityClient
-from .handler import SceneHandler
+_reloading = "cinema_ui" in locals()
+if _reloading:
+    importlib.reload(client)
+    importlib.reload(handler)
+else:
+    from . import client, handler
 
-handler = SceneHandler()
-plasticity_client = PlasticityClient(handler)
-handler.client = plasticity_client
+handler_inst = handler.SceneHandler()
+plasticity_client = client.PlasticityClient(handler_inst)
+handler_inst.client = plasticity_client
 
-from . import cinema_ui, operators, preferences, ui
+if _reloading:
+    importlib.reload(preferences)
+    importlib.reload(operators)
+    importlib.reload(cinema_ui)
+    importlib.reload(ui)
+else:
+    from . import cinema_ui, operators, preferences, ui
 
 
 def select_similar(self, context):
