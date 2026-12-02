@@ -45,5 +45,9 @@ An unofficial, community-maintained fork of the MIT-licensed `plasticity-blender
 3. Click **Connect to Plasticity**, then click **Refresh** or enable **Live Link**.
 4. Select synced objects and click **Refacet Selected** (`Quad` mode is enabled by default).
 
+## Support, Feedback & Discussions
+- **Bug Reports & Feature Requests:** Open a structured report in **[Issues](https://github.com/krisppy/plasticity-to-blender/issues/new/choose)**.
+- **Questions, Ideas & Show and Tell:** Join the community in **[Discussions](https://github.com/krisppy/plasticity-to-blender/discussions)**.
+
 ## License
 Licensed under the **MIT License** — see [LICENSE](LICENSE). Original work Copyright 2023 Plastic Software, LLC; community updates Copyright 2026 Plasticity Bridge Contributors.
