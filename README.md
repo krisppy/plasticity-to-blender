@@ -13,6 +13,8 @@
 
 An unofficial, community-maintained fork of the MIT-licensed `plasticity-blender-addon` bringing **Blender 4.2 LTS – 5.x native Extension support**, **native `Quad` refaceting**, **CAD-group-safe `Join Quads`**, and the **Cinema Slate Floating Viewport UI** to the live Plasticity ↔ Blender WebSocket bridge.
 
+> **Support Development ($3+ on Gumroad):** This fork is open-source (MIT). If it saves you time in your pipeline, please consider picking it up for **$3+ on [Gumroad](https://pkrisppy.gumroad.com/l/gpvfx)** — every purchase directly helps support ongoing maintenance of this Cinema Slate edition and new free 3D tools.
+
 > **Upstream Credit:** Originally created by **Nick Kallen / Plastic Software, LLC** (`v2.2.1`, MIT License). This fork is an independent community update and is not affiliated with or endorsed by Plastic Software, LLC.
 
 ## Cinema Slate Viewport UI
