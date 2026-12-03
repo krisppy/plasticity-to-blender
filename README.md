@@ -25,7 +25,7 @@ An unofficial, community-maintained fork of the MIT-licensed `plasticity-blender
 - **Floating Viewport Card (`gpu` + `blf`):** Modern top-lit Charcoal Slate, Electric Cyan, and Warm Amber interface directly in the 3D Viewport with 1-click `Tri / Quad / Ngon` refacet chips, logarithmic `Unit Scale` slider (`0.001x–1000x`), interactive tolerance sliders, and animated hover tooltips.
 - **Instant Classic Panel Toggle:** Switch between the Cinema Slate floating card and Blender's native N-Panel in one click from the card footer or Add-on Preferences (with live Brightness, Corner Radius, and CTA Accent controls).
 
-## What's New Over Upstream (`v2.2.1` → `v2.4.0`)
+## What's New Over Upstream (`v2.2.1` → `v2.5.2`)
 - **Blender 4.2 LTS & 5.x Native Extension:** Packaged with `blender_manifest.toml` (`plasticity_bridge`) and clean `unregister()` property cleanup.
 - **Native `Quad` Refaceting (`max_sides = 4`):** Requests 4-sided quads directly from Plasticity's Parasolid faceter alongside `Tri` and `Ngon`.
 - **CAD-Group-Safe `Join Quads`:** Post-processes remaining triangle pairs into quads while strictly preserving B-Rep face boundaries, custom split normals, `groups`, and `face_ids`.
@@ -33,9 +33,9 @@ An unofficial, community-maintained fork of the MIT-licensed `plasticity-blender
 - **Zero External `pip` Dependencies:** Bundles `websockets` directly inside `plasticity_bridge/libs/`.
 
 ## Installation
-1. Download `plasticity-blender-addon-v2.5.1.zip` from [Releases](https://github.com/krisppy/plasticity-to-blender/releases).
+1. Download `plasticity-blender-addon-v2.5.2.zip` from [Releases](https://github.com/krisppy/plasticity-to-blender/releases).
 2. If you have the legacy `v2.2.1` Plasticity add-on installed, disable/uninstall it first to avoid conflicts.
-3. In **Blender**, go to **Edit → Preferences → Add-ons** → **Install from Disk...** and select `plasticity-blender-addon-v2.5.1.zip`.
+3. In **Blender**, go to **Edit → Preferences → Add-ons** → **Install from Disk...** and select `plasticity-blender-addon-v2.5.2.zip`.
 4. Enable **Object: Plasticity Bridge**.
 
 > [!IMPORTANT]
