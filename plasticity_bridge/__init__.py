@@ -2,7 +2,7 @@ bl_info = {
     "name": "Plasticity Bridge",
     "description": "Live WebSocket bridge between Plasticity CAD and Blender",
     "author": "Nick Kallen, User129863, Plasticity Bridge Contributors",
-    "version": (2, 5, 1),
+    "version": (2, 5, 2),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Plasticity",
     "category": "Object",
